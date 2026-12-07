@@ -41,40 +41,48 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="min-h-screen bg-gray/90 pt-[110px] pb-16 md:pt-[140px] md:pb-20"
+      className="min-h-screen scroll-mt-20 bg-gray/90 pt-[110px] pb-16 md:pt-[140px] md:pb-20"
     >
-      <Reveal>
-        <div className="wrapper">
-          <div className="grid min-h-[calc(100vh-180px)] grid-cols-1 items-center gap-12 md:grid-cols-[1.15fr_0.85fr] md:gap-12 lg:gap-20">
-            {/* ================= LEFT CONTENT ================= */}
-            <div className="flex flex-col items-start">
-              {/*============= Small intro ============*/}
+      <div className="wrapper">
+        <div className="grid min-h-[calc(100vh-180px)] grid-cols-1 items-center gap-12 md:grid-cols-[1.15fr_0.85fr] md:gap-12 lg:gap-20">
+          {/* ================= LEFT CONTENT ================= */}
+          <div className="flex flex-col items-start">
+            {/* Small intro */}
+            <Reveal animation="fade-up" delay={0}>
               <p className="mb-3 text-sm font-semibold tracking-wide text-blue md:text-base">
                 Hello, I&apos;m Kajal —
               </p>
+            </Reveal>
 
-              {/*============== Main Heading ============*/}
+            {/* Main Heading */}
+            <Reveal animation="fade-up" delay={90}>
               <h1 className="max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight text-primary sm:text-5xl md:text-6xl lg:text-7xl">
                 Full-Stack{" "}
                 <span className="font-mono font-semibold text-blue">
                   Developer
                 </span>
               </h1>
+            </Reveal>
 
-              {/*=============== Short positioning ================*/}
+            {/* Short positioning */}
+            <Reveal animation="fade-up" delay={170}>
               <h2 className="mt-4 text-xl font-semibold text-primary sm:text-2xl md:text-3xl">
                 MERN <span className="text-slate-400">·</span> Next.js{" "}
                 <span className="text-slate-400">·</span> TypeScript
               </h2>
+            </Reveal>
 
-              {/*================= Description ===============*/}
+            {/* Description */}
+            <Reveal animation="fade-up" delay={240}>
               <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 md:text-lg md:leading-8">
                 I build modern web applications with intuitive interfaces,
                 reliable functionality, and a focus on solving real-world
                 problems.
               </p>
+            </Reveal>
 
-              {/* ================= SOCIAL LINKS ================= */}
+            {/* SOCIAL LINKS */}
+            <Reveal animation="fade-up" delay={310}>
               <div className="mt-7 flex items-center gap-5">
                 {socialLinks.map((social) => {
                   const Icon = social.icon;
@@ -93,8 +101,10 @@ const Hero = () => {
                   );
                 })}
               </div>
+            </Reveal>
 
-              {/* ================= CTA BUTTONS ================= */}
+            {/* CTA BUTTONS */}
+            <Reveal animation="fade-up" delay={380}>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="#contact"
@@ -110,38 +120,33 @@ const Hero = () => {
                   View My Work
                 </Link>
               </div>
-            </div>
-
-            {/* ================= RIGHT IMAGE ================= */}
-            <div className="relative mx-auto w-full max-w-sm md:max-w-[350px] lg:max-w-[400px]">
-              {/*============== Background offset ==============*/}
-              <div className="absolute -right-3 -bottom-3 h-full w-full rounded-lg bg-primary " />
-
-              {/*============ Image =============*/}
-              <div className="relative z-10 overflow-hidden rounded-lg border border-slate-200 bg-white">
-                {/* <Image
-                                src="https://res.cloudinary.com/dh0ado2ir/image/upload/v1751136045/kajal-1_vmashj.jpg"
-                                alt="Kajal Rekha - Full-Stack Developer"
-                                width={700}
-                                height={700}
-                                priority
-                                className="aspect-[4/5] w-full object-cover"
-                            /> */}
-                <Image
-                  src="https://res.cloudinary.com/dh0ado2ir/image/upload/v1683005288/her_o2_msb5gs.jpg"
-                  alt="Kajal Rekha - Full-Stack Developer"
-                  width={700}
-                  height={700}
-                  priority
-                  className="aspect-[3/4] w-full object-cover"
-                  onContextMenu={(e) => e.preventDefault()}
-                  draggable={false}
-                />
-              </div>
-            </div>
+            </Reveal>
           </div>
+
+          {/* ================= RIGHT IMAGE ================= */}
+          <Reveal
+            animation="zoom-in"
+            delay={180}
+            className="relative mx-auto w-full max-w-sm md:max-w-[350px] lg:max-w-[400px]"
+          >
+            {/* Background offset */}
+            <div className="absolute -right-3 -bottom-3 h-full w-full rounded-lg bg-primary" />
+
+            {/* Image */}
+            <div className="relative z-10 overflow-hidden rounded-lg border border-slate-200 bg-white">
+              <Image
+                src="https://res.cloudinary.com/dh0ado2ir/image/upload/v1683005288/her_o2_msb5gs.jpg"
+                alt="Kajal Rekha - Full-Stack Developer"
+                width={600}
+                height={800}
+                priority
+                sizes="(max-width: 768px) 90vw, 400px"
+                className="aspect-[3/4] w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+              />
+            </div>
+          </Reveal>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 };

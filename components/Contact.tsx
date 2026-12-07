@@ -1,14 +1,27 @@
 "use client";
 
-import Link from "next/link";
 import emailjs from "@emailjs/browser";
 import { FormEvent, useState } from "react";
 import { Toaster, toast } from "react-hot-toast";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Check, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
 import Reveal from "./Reveal";
+
+const CONTACT_EMAIL = "kajalrekha555@gmail.com";
 
 const Contact = () => {
   const [isSending, setIsSending] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopied(true);
+      toast.success("Email copied to clipboard!");
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error("Could not copy email. Please copy it manually.");
+    }
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -19,7 +32,7 @@ const Contact = () => {
 
     if (!serviceId || !templateId || !publicKey) {
       toast.error(
-        "The contact form is not configured yet. Please try again later.",
+        "The contact form is not configured yet. Please reach out via email directly.",
       );
       return;
     }
@@ -54,30 +67,29 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section-shell bg-[#f8f9fc]">
+    <section id="contact" className="section-shell scroll-mt-20 bg-[#f8f9fc]">
       <Toaster position="top-right" />
-      <Reveal>
-        <div className="wrapper">
-          {/*============== Section Header ==============*/}
+      <div className="wrapper">
+        {/* Section Header */}
+        <Reveal animation="fade-up">
           <div className="mb-12 max-w-2xl">
             <p className="section-kicker">Get In Touch</p>
 
-            <h2 className="section-title text-left md:text-left">
-              Let&apos;s Connect
-            </h2>
+            <h2 className="section-title text-left">Let&apos;s Connect</h2>
 
             <p className="section-copy max-w-xl">
               Have a project idea, collaboration opportunity, or just want to
               say hello? Feel free to reach out.
             </p>
           </div>
+        </Reveal>
 
-          {/*================ Main Content ====================*/}
-          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-            {/*============= Contact Form ============*/}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_12px_35px_rgba(33,24,68,0.05)] sm:p-8">
+        {/* Main Content */}
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+          {/* Contact Form */}
+          <Reveal animation="fade-right" delay={100}>
+            <div className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_12px_35px_rgba(33,24,68,0.05)] sm:p-8">
               <form onSubmit={handleSubmit} className="space-y-5">
-                {/*============== Name & Email ==============*/}
                 <div className="flex flex-col gap-5">
                   <div>
                     <label
@@ -110,13 +122,12 @@ const Contact = () => {
                       name="email"
                       type="email"
                       required
-                      placeholder="hello@gmail.com"
+                      placeholder="you@example.com"
                       className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-primary outline-none transition placeholder:text-slate-400 focus:border-blue focus:bg-white focus:ring-2 focus:ring-blue/10"
                     />
                   </div>
                 </div>
 
-                {/*============== Message ==============*/}
                 <div>
                   <label
                     htmlFor="message"
@@ -130,17 +141,16 @@ const Contact = () => {
                     name="message"
                     rows={4}
                     required
-                    placeholder="Tell me about your..."
+                    placeholder="Tell me about your project, role, or opportunity..."
                     className="w-full resize-none rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-6 text-primary outline-none transition placeholder:text-slate-400 focus:border-blue focus:bg-white focus:ring-2 focus:ring-blue/10"
                   />
                 </div>
 
-                {/*================ Submit ==============*/}
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <button
                     type="submit"
                     disabled={isSending}
-                    className="inline-flex w-fit items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90"
+                    className="inline-flex w-fit items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {isSending ? "Sending..." : "Send Message"}
                     {!isSending && <Send size={16} />}
@@ -148,12 +158,14 @@ const Contact = () => {
                 </div>
               </form>
             </div>
+          </Reveal>
 
-            {/*============== Contact Information ==============*/}
-            <div className="flex flex-col gap-5">
-              {/*========= Intro Card ===========*/}
+          {/* Contact Information */}
+          <div className="flex flex-col gap-5">
+            {/* Intro Card */}
+            <Reveal animation="fade-left" delay={120}>
               <div className="rounded-2xl border border-slate-200 bg-primary p-6 text-white sm:p-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">
                   Available for Opportunities
                 </p>
 
@@ -161,36 +173,49 @@ const Contact = () => {
                   Let&apos;s build something great together.
                 </h3>
 
-                <p className="mt-3 text-sm leading-6 text-white/65">
+                <p className="mt-3 text-sm leading-6 text-white/70">
                   Interested in remote opportunities and building impactful web
                   applications.
                 </p>
               </div>
+            </Reveal>
 
-              {/*============== Contact Details ==============*/}
-              <div className="space-y-5">
-                {/* ==========Email ============*/}
+            {/* Contact Details */}
+            <div className="space-y-4">
+              {/* Email */}
+              <Reveal animation="fade-left" delay={200}>
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue/30 hover:shadow-sm">
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="group flex min-w-0 flex-1 items-center gap-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+                  >
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue/10 text-blue">
+                      <Mail size={19} />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="text-xs text-slate-400">Email</p>
+                      <p className="mt-1 truncate text-sm font-semibold text-primary transition-colors group-hover:text-blue">
+                        {CONTACT_EMAIL}
+                      </p>
+                    </div>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-blue hover:bg-blue/5 hover:text-blue"
+                  >
+                    {copied ? <Check size={14} /> : <Copy size={14} />}
+                    {copied ? "Copied" : "Copy"}
+                  </button>
+                </div>
+              </Reveal>
+
+              {/* WhatsApp */}
+              <Reveal animation="fade-left" delay={280}>
                 <a
-                  href="https://mail.google.com/mail/?view=cm&fs=1&to=kajalrekha555%40gmail.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex cursor-pointer items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue/30 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
-                >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue/10 text-blue">
-                    <Mail size={19} />
-                  </div>
-
-                  <div className="min-w-0">
-                    <p className="text-xs text-slate-400">Email</p>
-
-                    <p className="mt-1 truncate text-sm font-semibold text-primary transition-colors group-hover:text-blue">
-                      kajalrekha555@gmail.com
-                    </p>
-                  </div>
-                </a>
-
-                {/* ====================WhatsApp ================*/}
-                <Link
                   href="https://wa.me/8801883556564"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -207,9 +232,11 @@ const Contact = () => {
                       +880 1883556564
                     </p>
                   </div>
-                </Link>
+                </a>
+              </Reveal>
 
-                {/*================= Location ===================*/}
+              {/* Location */}
+              <Reveal animation="fade-left" delay={360}>
                 <div className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue/10 text-blue">
                     <MapPin size={19} />
@@ -223,50 +250,11 @@ const Contact = () => {
                     </p>
                   </div>
                 </div>
-              </div>
-
-              {/*================== Social Links ==============*/}
-              {/* <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.15em] text-slate-400">
-                Find me online
-              </p>
-
-              <div className="flex gap-2">
-                <Link
-                  href="https://www.linkedin.com/in/kajal-rekha"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-50 text-slate-500 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue/10 hover:text-blue"
-                >
-                  <Linkedin size={18} />
-                </Link>
-
-                <Link
-                  href="https://github.com/kajal-rekha"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-50 text-slate-500 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue/10 hover:text-blue"
-                >
-                  <Github size={18} />
-                </Link>
-
-                <Link
-                  href="https://x.com/kajalreka"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="X / Twitter"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-50 text-slate-500 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue/10 hover:text-blue"
-                >
-                  <Twitter size={18} />
-                </Link>
-              </div>
-            </div> */}
+              </Reveal>
             </div>
           </div>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 };

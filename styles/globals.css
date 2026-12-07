@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@import url("https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&family=Orbitron:wght@400;700&family=Audiowide&family=Syncopate:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap");
-
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -20,23 +18,18 @@ html {
   --color-blue: #664baf;
   --color-light: #f6f4f5;
   --color-gray: #ebebf9;
-
-  --font-body: "Inter", sans-serif;
-  --font-heading: "Sora", sans-serif;
-  --font-display: "Bebas Neue", sans-serif;
-
-  --font-outfit: "Outfit", sans-serif;
-  --font-poppins: "Poppins", sans-serif;
-  --font-orbitron: "Orbitron", sans-serif;
-  --font-audiowide: "Audiowide", sans-serif;
-  --font-syncopate: "Syncopate", sans-serif;
-  --font-mono: "Roboto Mono", monospace;
   --color-background: #ecedf8;
+
+  --font-body: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-sora), "Sora", system-ui, sans-serif;
+  --font-mono: var(--font-roboto-mono), "Roboto Mono", ui-monospace, monospace;
 }
 
 body {
   background: var(--color-background);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
+  color: var(--color-dark);
 }
 
 .wrapper {
@@ -48,19 +41,6 @@ body {
 
 .eq {
   transition: 500ms cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-/* =========Typography + layout tweaks ==============*/
-body {
-  font-family:
-    var(--font-body),
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    "Helvetica Neue",
-    Arial;
-  color: var(--color-dark);
 }
 
 .heading {
@@ -101,9 +81,10 @@ body {
 
 .section-title {
   margin-top: 0.9rem;
+  font-family: var(--font-heading);
   font-size: clamp(2.2rem, 4vw, 3.7rem);
   line-height: 1.08;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   font-weight: 800;
   color: var(--color-primary);
 }
@@ -122,7 +103,7 @@ body {
   }
 }
 
-/* =========Buttons ==============*/
+/* ========= Buttons ========= */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -134,6 +115,7 @@ body {
     transform 180ms ease,
     box-shadow 180ms ease;
 }
+
 .btn-primary {
   background: linear-gradient(
     90deg,
@@ -142,84 +124,46 @@ body {
   );
   color: white;
 }
+
 .btn-outline {
   background: transparent;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.08);
   color: var(--color-dark);
 }
 
-/* =========Cards and sections ==============*/
+/* ========= Cards ========= */
 .card {
   background: white;
   border-radius: 0.75rem;
   border: 1px solid rgba(0, 0, 0, 0.04);
-  padding: 1rem;
+  padding: 1.25rem;
 }
 
-/*========== Responsive spacing tweaks============== */
 @media (max-width: 768px) {
-  .heading {
-    font-size: 1.2rem;
-  }
   .wrapper {
     padding-left: 1rem;
     padding-right: 1rem;
   }
 }
 
-/*================== Utility color helpers used in components==================== */
-.text-primary {
-  color: var(--color-primary);
-}
-.bg-primary {
-  background-color: var(--color-primary);
-}
-.text-blue {
-  color: var(--color-blue);
-}
-.text-light {
-  color: #ffffff;
-}
-.bg-gray {
-  background-color: rgba(255, 255, 255, 0.06);
-}
-.text-gray {
-  color: #f3f4f6;
-}
-.bg-light {
-  background-color: #ffffff;
-}
-
-/*========== Small responsive tweaks============== */
-@media (max-width: 640px) {
-  .wrapper {
-    padding-left: 1rem;
-    padding-right: 1rem;
+/* ========= Smooth Staggered Card Entrance (Tab / Filter Switches) ========= */
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
-/*================== Utility color utilities for components (fallbacks for Tailwind-style opacity classes) ==================== */
-.bg-primary-95 {
-  background-color: rgba(33, 24, 68, 0.95);
+.animate-card-in {
+  animation: cardFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.text-primary-50 {
-  color: rgba(33, 24, 68, 0.5);
-}
-.text-primary-40 {
-  color: rgba(33, 24, 68, 0.4);
-}
-.text-blue-60 {
-  color: rgba(102, 75, 175, 0.6);
-}
-.shadow-blue-30 {
-  box-shadow: 0 10px 30px rgba(102, 75, 175, 0.3);
-}
-.bg-blue {
-  background-color: var(--color-blue);
-}
-.hover-bg-blue-90:hover {
-  background-color: rgba(102, 75, 175, 0.9) !important;
-}
-.border-white-10 {
-  border-color: rgba(255, 255, 255, 0.1);
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-in {
+    animation: none;
+  }
 }
