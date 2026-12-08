@@ -3,11 +3,15 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Code2,
+  FileText,
   Layers3,
   MonitorSmartphone,
   Server,
 } from "lucide-react";
 import Reveal from "./Reveal";
+
+const RESUME_URL =
+  "https://drive.google.com/file/d/1_n-b4Kgcg-SpadZzCLomEr1Wk-N8kK0y/view?usp=drive_link";
 
 const highlights = [
   {
@@ -153,7 +157,7 @@ const About = () => {
 
             {/* CTA */}
             <Reveal animation="fade-up" delay={320}>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   href="#contact"
                   className="group inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue hover:shadow-lg hover:shadow-violet-900/15"
@@ -164,6 +168,16 @@ const About = () => {
                     className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </Link>
+
+                <a
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-primary shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-blue/40 hover:text-blue"
+                >
+                  <FileText size={15} />
+                  Download Resume
+                </a>
               </div>
             </Reveal>
           </div>

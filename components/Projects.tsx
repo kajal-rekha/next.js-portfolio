@@ -233,16 +233,28 @@ const Projects = ({ limit }: ProjectsProps) => {
                 <div className="grid lg:grid-cols-[1.08fr_0.92fr]">
                   {/* IMAGE */}
                   <div className="flex items-center bg-slate-50 p-4 sm:p-6">
-                    <div className="relative aspect-[16/11] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-900">
+                    <a
+                      href={featuredProject.liveLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${featuredProject.title} live preview`}
+                      className="group/img relative block aspect-[16/11] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-900"
+                    >
                       <Image
                         src={featuredProject.image}
                         alt={`${featuredProject.title} screenshot`}
                         fill
                         priority
                         sizes="(max-width: 1024px) 100vw, 55vw"
-                        className="object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
+                        className="object-cover object-top transition-transform duration-500 group-hover/img:scale-[1.03]"
                       />
-                    </div>
+                      <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-primary/25 opacity-0 backdrop-blur-[1px] transition-opacity duration-300 group-hover/img:opacity-100">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-4 py-2 text-xs font-semibold text-primary shadow-lg">
+                          Open Live Preview
+                          <ExternalLink size={13} />
+                        </span>
+                      </div>
+                    </a>
                   </div>
 
                   {/* CONTENT */}
@@ -308,7 +320,13 @@ const Projects = ({ limit }: ProjectsProps) => {
                   >
                     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-[0_14px_35px_rgba(33,24,68,0.08)]">
                       {/* IMAGE */}
-                      <div className="relative h-56 overflow-hidden bg-slate-100 md:h-60">
+                      <a
+                        href={project.liveLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${project.title} live preview`}
+                        className="relative block h-56 overflow-hidden bg-slate-100 md:h-60"
+                      >
                         <Image
                           src={project.image}
                           alt={`${project.title} project screenshot`}
@@ -317,10 +335,17 @@ const Projects = ({ limit }: ProjectsProps) => {
                           className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                         />
 
-                        <span className="absolute left-4 top-4 rounded-md border border-slate-200 bg-white/95 px-2.5 py-1 text-[11px] font-bold text-primary shadow-sm">
+                        <span className="absolute left-4 top-4 z-10 rounded-md border border-slate-200 bg-white/95 px-2.5 py-1 text-[11px] font-bold text-primary shadow-sm">
                           {String(index + 2).padStart(2, "0")}
                         </span>
-                      </div>
+
+                        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-primary/25 opacity-0 backdrop-blur-[1px] transition-opacity duration-300 group-hover:opacity-100">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-primary shadow-lg">
+                            Live Preview
+                            <ExternalLink size={12} />
+                          </span>
+                        </div>
+                      </a>
 
                       {/* CONTENT */}
                       <div className="flex flex-1 flex-col p-5">

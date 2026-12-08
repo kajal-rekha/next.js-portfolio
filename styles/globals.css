@@ -32,6 +32,20 @@ body {
   color: var(--color-dark);
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
+.bg-hero-grid {
+  background-image: radial-gradient(
+    rgba(33, 24, 68, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
 .wrapper {
   width: 100%;
   max-width: 1200px;

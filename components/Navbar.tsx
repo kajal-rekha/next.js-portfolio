@@ -21,9 +21,32 @@ const Navbar = () => {
   const router = useRouter();
   const [toggle, setToggle] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const handleToggle = () => setToggle((prev) => !prev);
   const handleClose = () => setToggle(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setIsScrolled(scrollTop > 16);
+      setScrollProgress(
+        docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0,
+      );
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
 
   useEffect(() => {
     if (!toggle) return;
@@ -88,7 +111,18 @@ const Navbar = () => {
   return (
     <nav className="relative" aria-label="Main navigation">
       {/* ================= DESKTOP / MAIN NAVBAR ================= */}
-      <div className="fixed left-0 right-0 top-0 z-[99] h-[72px] border-b border-slate-200/80 bg-white/95 shadow-sm backdrop-blur-md">
+      <div
+        className={`fixed left-0 right-0 top-0 z-[99] h-[72px] border-b backdrop-blur-md transition-all duration-300 ${
+          isScrolled
+            ? "border-slate-200/90 bg-white/95 shadow-[0_8px_30px_rgba(33,24,68,0.06)]"
+            : "border-slate-200/50 bg-white/80"
+        }`}
+      >
+        <div
+          aria-hidden="true"
+          style={{ width: `${scrollProgress}%` }}
+          className="pointer-events-none absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-primary via-blue to-secondary transition-[width] duration-150 ease-out"
+        />
         <div className="wrapper flex h-full items-center justify-between">
           {/* ================= LOGO ================= */}
           <div data-aos="fade-right" data-aos-duration="700">

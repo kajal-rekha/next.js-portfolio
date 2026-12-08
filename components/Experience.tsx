@@ -87,7 +87,7 @@ const Experience = () => {
             {experienceItems.map((item) => (
               <article
                 key={`${item.company}-${item.period}`}
-                className="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_12px_35px_rgba(33,24,68,0.05)] transition-all duration-300 hover:border-blue/30 hover:shadow-[0_16px_40px_rgba(33,24,68,0.08)] sm:p-7"
+                className="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_12px_35px_rgba(33,24,68,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-blue/30 hover:shadow-[0_16px_40px_rgba(33,24,68,0.08)] sm:p-7"
               >
                 <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-primary via-blue to-secondary" />
 
@@ -157,7 +157,7 @@ const Experience = () => {
             {educationItems.map((edu) => (
               <article
                 key={edu.degree}
-                className="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_12px_35px_rgba(33,24,68,0.05)] transition-all duration-300 hover:border-blue/30 hover:shadow-[0_16px_40px_rgba(33,24,68,0.08)] sm:p-7"
+                className="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_12px_35px_rgba(33,24,68,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-blue/30 hover:shadow-[0_16px_40px_rgba(33,24,68,0.08)] sm:p-7"
               >
                 <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-blue to-secondary" />
 

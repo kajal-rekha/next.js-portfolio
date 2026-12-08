@@ -3,10 +3,39 @@
 import emailjs from "@emailjs/browser";
 import { FormEvent, useState } from "react";
 import { Toaster, toast } from "react-hot-toast";
-import { Check, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
+import { Check, Clock, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
+import {
+  BiLogoGithub,
+  BiLogoLinkedin,
+  BiLogoTwitter,
+} from "react-icons/bi";
+import { SiLeetcode } from "react-icons/si";
 import Reveal from "./Reveal";
 
 const CONTACT_EMAIL = "kajalrekha555@gmail.com";
+
+const contactSocials = [
+  {
+    href: "https://github.com/kajal-rekha",
+    label: "GitHub",
+    icon: BiLogoGithub,
+  },
+  {
+    href: "https://www.linkedin.com/in/kajal-rekha",
+    label: "LinkedIn",
+    icon: BiLogoLinkedin,
+  },
+  {
+    href: "https://x.com/kajalreka",
+    label: "X / Twitter",
+    icon: BiLogoTwitter,
+  },
+  {
+    href: "https://leetcode.com/u/kajalrekha",
+    label: "LeetCode",
+    icon: SiLeetcode,
+  },
+];
 
 const Contact = () => {
   const [isSending, setIsSending] = useState(false);
@@ -150,11 +179,16 @@ const Contact = () => {
                   <button
                     type="submit"
                     disabled={isSending}
-                    className="inline-flex w-fit items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary/90 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex w-fit items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {isSending ? "Sending..." : "Send Message"}
                     {!isSending && <Send size={16} />}
                   </button>
+
+                  <p className="inline-flex items-center gap-1.5 text-xs text-slate-400">
+                    <Clock size={13} className="text-blue" />
+                    Usually replies within 24 hours
+                  </p>
                 </div>
               </form>
             </div>
@@ -177,6 +211,21 @@ const Contact = () => {
                   Interested in remote opportunities and building impactful web
                   applications.
                 </p>
+
+                <div className="mt-5 flex items-center gap-2.5 border-t border-white/10 pt-5">
+                  {contactSocials.map(({ href, label, icon: Icon }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/15 hover:text-white"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  ))}
+                </div>
               </div>
             </Reveal>
 

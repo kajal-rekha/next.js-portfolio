@@ -198,6 +198,11 @@ const Skills = () => {
                   duration={500}
                 >
                   <div className="group relative flex min-h-[120px] w-full cursor-default flex-col items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white px-3 py-4 text-center transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-blue/30 hover:bg-slate-50 hover:shadow-[0_14px_30px_rgba(33,24,68,0.10)]">
+                    <div
+                      aria-hidden="true"
+                      style={{ backgroundColor: color }}
+                      className="pointer-events-none absolute inset-x-0 top-0 h-1 opacity-0 transition-opacity duration-300 group-hover:opacity-80"
+                    />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue/[0.06] via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
                     <div className="relative mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:border-blue/20 group-hover:bg-white group-hover:shadow-md">
