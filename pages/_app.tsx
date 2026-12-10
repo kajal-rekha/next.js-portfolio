@@ -97,10 +97,12 @@ export default function App({ Component, pageProps, router }: AppProps) {
         <meta name="twitter:image" content={OG_IMAGE} />
       </Head>
       <div
-        className={`${inter.variable} ${sora.variable} ${robotoMono.variable} overflow-x-clip font-body`}
+        className={`${inter.variable} ${sora.variable} ${robotoMono.variable} flex min-h-screen flex-col overflow-x-clip font-body`}
       >
         <Navbar />
-        <Component {...pageProps} />
+        <div className="flex-1">
+          <Component {...pageProps} />
+        </div>
         <Footer />
       </div>
     </>

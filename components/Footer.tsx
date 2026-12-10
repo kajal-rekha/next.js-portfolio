@@ -46,7 +46,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="border-t border-white/10 bg-primary text-light">
+    <footer className="overflow-hidden border-t border-white/10 bg-primary text-light">
       <div className="wrapper py-10">
         <div className="flex flex-col gap-8 border-b border-white/10 pb-8 md:flex-row md:items-center md:justify-between">
           <Reveal
